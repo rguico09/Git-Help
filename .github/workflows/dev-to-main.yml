@@ -1,0 +1,88 @@
+name: Test dev and open a PR
+
+on:
+  push:
+    branches: [dev]
+
+# A newer push replaces a run that is still going.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Lint, types and unit tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+
+  browser:
+    name: Build and browser tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+      - name: Keep traces from failed tests
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-traces
+          path: test-results/
+          if-no-files-found: ignore
+          retention-days: 7
+
+  pull-request:
+    name: Open a PR to main
+    # Runs only when both jobs above pass.
+    needs: [checks, browser]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Create the PR if there isn't one open
+        run: |
+          open=$(gh pr list --head dev --base main --state open --json url --jq '.[0].url // ""')
+          if [ -n "$open" ]; then
+            echo "Already open, and it now includes this push: $open" | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
+          ahead=$(gh api "repos/$GH_REPO/compare/main...dev" --jq .ahead_by)
+          if [ "$ahead" -eq 0 ]; then
+            echo "dev has nothing that main doesn't, so no PR is needed." | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
+          {
+            echo "Lint, type checks, unit tests and browser tests passed on dev."
+            echo
+            echo "Commits when this was opened:"
+            echo
+            gh api "repos/$GH_REPO/compare/main...dev" --jq '.commits[] | "- \(.sha[0:7]) \(.commit.message | split("\n")[0])"'
+          } > body.md
+
+          gh pr create --head dev --base main --title "Merge dev into main" --body-file body.md | tee -a "$GITHUB_STEP_SUMMARY"

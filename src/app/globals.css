@@ -1,0 +1,160 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* Colours come from transit maps: neutral ground, saturated lines, one signal yellow for "you are here". */
+:root {
+  --ground: #eceff0;
+  --paper: #ffffff;
+  --raised: #f5f7f7;
+  --rule: #cfd5d6;
+  --ink: #17191a;
+  --quiet: #566063;
+  --signal: #ffd23f;
+  --signal-ink: #17191a;
+  --good: #00734f;
+  --bad: #b42318;
+  --line-0: #0a66c2;
+  --line-1: #b85300;
+  --line-2: #007a5a;
+  --line-3: #b02a78;
+  --line-4: #00758f;
+  --line-5: #6b48cf;
+  --on-line: #ffffff;
+  color-scheme: light;
+}
+[data-theme="dark"] {
+  --ground: #141414;
+  --paper: #1e1e1e;
+  --raised: #2a2a2a;
+  --rule: #404040;
+  --ink: #f4f4f2;
+  --quiet: #adadA8;
+  --good: #46d39a;
+  --bad: #ff8f80;
+  --line-0: #58a9ff;
+  --line-1: #ff9b45;
+  --line-2: #3fcf9c;
+  --line-3: #f47fc0;
+  --line-4: #58d0e6;
+  --line-5: #b09aff;
+  --on-line: #141414;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-ground: var(--ground);
+  --color-paper: var(--paper);
+  --color-raised: var(--raised);
+  --color-rule: var(--rule);
+  --color-ink: var(--ink);
+  --color-quiet: var(--quiet);
+  --color-signal: var(--signal);
+  --color-signal-ink: var(--signal-ink);
+  --color-good: var(--good);
+  --color-bad: var(--bad);
+  --font-sans: var(--font-overpass), system-ui, sans-serif;
+  --font-mono: var(--font-overpass-mono), ui-monospace, monospace;
+}
+
+@layer base {
+  body {
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    line-height: 1.55;
+  }
+  /* Learners copy what they see, so -> must never be drawn as an arrow. */
+  code,
+  pre,
+  input,
+  textarea,
+  .font-mono {
+    font-variant-ligatures: none;
+  }
+  h1,
+  h2,
+  h3 {
+    line-height: 1.15;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 3px solid var(--line-0);
+    outline-offset: 2px;
+  }
+  button:not(:disabled),
+  summary,
+  select {
+    cursor: pointer;
+  }
+  dialog {
+    margin: auto;
+    color: var(--ink);
+  }
+  dialog::backdrop {
+    background: rgb(0 0 0 / 0.55);
+  }
+}
+
+@layer components {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.5rem;
+    padding: 0.35rem 1rem 0.25rem;
+    border: 2px solid var(--rule);
+    border-radius: 6px;
+    background: var(--paper);
+    color: var(--ink);
+    font-weight: 700;
+  }
+  .btn:hover:not(:disabled) {
+    border-color: var(--ink);
+  }
+  .btn:disabled {
+    opacity: 0.45;
+  }
+  .btn-main {
+    border-color: var(--signal);
+    background: var(--signal);
+    color: var(--signal-ink);
+  }
+  .code {
+    padding: 0.1em 0.35em 0.02em;
+    border-radius: 4px;
+    background: var(--raised);
+    border: 1px solid var(--rule);
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* The terminal is dark in both themes, because that is what learners will meet outside. */
+.terminal {
+  --ground: #101010;
+  --raised: #2a2a2a;
+  --rule: #404040;
+  --ink: #f4f4f2;
+  --quiet: #adada8;
+  --good: #46d39a;
+  --bad: #ff8f80;
+  --line-0: #58a9ff;
+  --on-line: #141414;
+  background: var(--ground);
+  color: var(--ink);
+  color-scheme: dark;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
