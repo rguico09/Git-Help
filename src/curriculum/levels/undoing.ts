@@ -24,6 +24,21 @@ export const undoing: Chapter = {
       match: { content: "exact" },
     },
     {
+      id: "restore-old-version",
+      title: "Bring back an old version",
+      summary: "Take one file from an earlier commit.",
+      intro: [
+        "Two commits ago, `soup.txt` was a good recipe. Then somebody replaced it with ketchup. The bread added since then is fine, so you only want the soup back.",
+        "`git restore --source` takes a file from any commit you name. It changes your file but doesn't commit anything.",
+      ],
+      task: ["Restore `soup.txt` from `HEAD~2`.", "Commit the restored recipe."],
+      hints: ["Type `git restore --source HEAD~2 soup.txt`, then check it with `cat soup.txt`.", 'Commit it with `git commit -am "Bring back the real soup"`.'],
+      takeaway: "You can take a single file from the past and leave everything else in the present.",
+      setup: [...repo, ...work("soup.txt", "Basil"), 'echo "Ketchup" > soup.txt', 'git commit -am "Simplify soup"', ...work("bread.txt", "Flour")],
+      solution: ["git restore --source HEAD~2 soup.txt", 'git commit -am "Bring back the real soup"'],
+      match: { content: "exact" },
+    },
+    {
       id: "unstage",
       title: "Take a file out of staging",
       summary: "Unstage something without losing it.",
@@ -65,6 +80,21 @@ export const undoing: Chapter = {
       takeaway: "Use reset for commits only you have, and revert for commits you have shared.",
       setup: [...repo, 'echo "Salt x100" >> soup.txt', 'git commit -am "Add far too much salt"', ...work("bread.txt", "Flour")],
       solution: ["git revert HEAD~1"],
+      match: { content: "exact" },
+    },
+    {
+      id: "revert-merge",
+      title: "Undo a merge",
+      summary: "Take a whole feature back out.",
+      intro: [
+        "The `jelly` branch was merged into `main`, and nobody likes it. The merge is already shared, so use revert rather than reset.",
+        "A merge commit has two parents, so git needs to know which side to keep. `-m 1` keeps the first parent, which is the branch you were on when you merged.",
+      ],
+      task: ["Revert the merge, keeping the `main` side."],
+      hints: ["The merge is the latest commit, so you can call it `HEAD`.", "Type `git revert -m 1 HEAD`."],
+      takeaway: "Git still counts `jelly` as merged. To bring it back later, revert the revert.",
+      setup: [...repo, "git switch -c jelly", ...work("jelly.txt", "Fish jelly"), ...work("jelly.txt", "More jelly"), "git switch main", ...work("bread.txt", "Flour"), "git merge jelly"],
+      solution: ["git revert -m 1 HEAD"],
       match: { content: "exact" },
     },
     {

@@ -28,6 +28,20 @@ export const rewriting: Chapter = {
       solution: ["git rebase main", "git switch main", "git merge dessert"],
     },
     {
+      id: "rebase-onto",
+      title: "Move a branch elsewhere",
+      summary: "Detach your work from the wrong starting point.",
+      intro: [
+        "You started `dessert` from `experiments` by mistake. It should have started from `main`. A plain `git rebase main` would bring the experiments along too.",
+        "`git rebase --onto main experiments` means: take the commits that come after `experiments`, and replay them on `main`.",
+      ],
+      task: ["Move the two `dessert` commits onto `main`, without the experiments."],
+      hints: ["You are already on `dessert`.", "The new base comes first, then the branch to leave behind.", "Type `git rebase --onto main experiments`."],
+      takeaway: "Read it as: onto here, starting after there.",
+      setup: [...repo, "git switch -c experiments", ...work("foam.txt", "Try foam"), ...work("smoke.txt", "Try smoke"), "git switch -c dessert", ...work("cake.txt", "Add cake"), ...work("tart.txt", "Add tart")],
+      solution: ["git rebase --onto main experiments"],
+    },
+    {
       id: "cherry-pick",
       title: "Copy a single commit",
       summary: "Take one commit and leave the rest.",
@@ -54,6 +68,21 @@ export const rewriting: Chapter = {
       takeaway: "Nobody has to see how messy the work was. They get one clear commit.",
       setup: [...repo, ...work("cake.txt", "Add cake"), ...work("cake.txt", "Fix cake typo"), ...work("debug.txt", "Debug notes")],
       solution: [{ onto: "HEAD~3", plan: ["pick", "squash", "drop"] }],
+    },
+    {
+      id: "abort-merge",
+      title: "Back out of a merge",
+      summary: "Cancel a conflict and return to safety.",
+      intro: [
+        "You are in the middle of a merge. `main` and `party` disagree about `soup.txt`, and you'd rather ask someone before choosing.",
+        "You don't have to finish. `git merge --abort` puts everything back to how it was before the merge began.",
+      ],
+      task: ["Check the status to see what state you are in.", "Cancel the merge."],
+      hints: ["Type `git status` and read what git suggests.", "Then type `git merge --abort`."],
+      takeaway: "Rebase, cherry-pick and revert all have `--abort` too, so trying one is low risk.",
+      setup: [...clash, "git merge party"],
+      solution: ["git status", "git merge --abort"],
+      ran: [{ pattern: /^git status/, label: "You checked the status" }],
     },
     {
       id: "merge-conflict",
