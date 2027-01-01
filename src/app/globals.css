@@ -58,6 +58,10 @@
 }
 
 @layer base {
+  /* Keeps jump targets and focused elements clear of the sticky header. */
+  html {
+    scroll-padding-top: 3.5rem;
+  }
   body {
     background: var(--ground);
     color: var(--ink);

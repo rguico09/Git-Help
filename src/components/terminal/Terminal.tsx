@@ -100,7 +100,8 @@ export function Terminal({ repo, branch, entries, typed, onRun, onClear, autoFoc
         <h2 className="ml-2 pt-0.5 text-sm font-semibold tracking-normal">Terminal</h2>
         <span className="truncate pt-0.5 text-quiet">Simulated, so it can&apos;t touch your computer</span>
       </div>
-      <div ref={log} className="min-h-0 flex-1 overflow-y-auto px-4 pt-3 pb-3">
+      {/* Positioned so the screen-reader text inside scrolls with the log instead of stretching the page. */}
+      <div ref={log} className="relative min-h-0 flex-1 overflow-y-auto px-4 pt-3 pb-3">
         <div role="log" aria-label="Command output">
           {!entries.length && (
             <p className="mb-2 text-quiet">
