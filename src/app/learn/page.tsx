@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { LevelMap } from "@/components/lesson/LevelMap";
 
-export const metadata: Metadata = { title: "Levels" };
+export const metadata: Metadata = { title: "Levels", description: "Short git levels, from your first commit to working with a team. Each one checks the result, so you can solve it your own way." };
 
 export default function Page() {
   return (

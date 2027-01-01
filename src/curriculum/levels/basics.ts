@@ -116,5 +116,21 @@ export const basics: Chapter = {
       setup: [...repo, 'echo "Private" > notes.txt', "git add .", 'git commit -m "Add everything"'],
       solution: ["git rm --cached notes.txt", 'git commit -m "Stop tracking notes"'],
     },
+    {
+      id: "challenge-basics",
+      challenge: true,
+      title: "Almost ready to share",
+      summary: "Tidy up a small project by yourself.",
+      intro: [
+        "You want to show this project to a friend, but it isn't quite ready. The last commit message has a typo, and the bread recipe was never saved.",
+        "There is also a file of passwords in the folder. It must not end up in any commit.",
+      ],
+      task: ['Make the existing commit\'s message exactly "Add soup recipe".', 'Save `bread.txt` in a second commit, called exactly "Add bread recipe".', "Keep `passwords.txt` out of git, but don't delete it."],
+      hints: ["Fix the message first, while nothing is staged. You can replace the latest commit.", "Stage one file by name instead of everything.", 'The commands are `git commit --amend -m "Add soup recipe"`, `git add bread.txt` and `git commit -m "Add bread recipe"`.'],
+      takeaway: "Checking what is staged before each commit keeps secrets out of your history.",
+      setup: ["git init", 'echo "Tomatoes" > soup.txt', "git add .", 'git commit -m "Add suop recipe"', 'echo "Flour" > bread.txt', 'echo "Password123" > passwords.txt'],
+      solution: ['git commit --amend -m "Add soup recipe"', "git add bread.txt", 'git commit -m "Add bread recipe"'],
+      match: { messages: true },
+    },
   ],
 };

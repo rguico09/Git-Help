@@ -2,6 +2,8 @@ import type { Step } from "./run";
 
 export interface Level {
   id: string;
+  /** Describes a situation without naming commands. Only the hints give them away. */
+  challenge?: true;
   title: string;
   /** One line for the level map. */
   summary: string;

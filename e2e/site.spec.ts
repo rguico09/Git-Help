@@ -22,15 +22,15 @@ test("completes a level, keeps progress after a reload, and moves on", async ({ 
   await expect(page.getByRole("heading", { name: "Level complete" })).toBeVisible();
   await expect(page.locator('[data-area="index"]').getByText("soup.txt")).toBeVisible();
   await page.goto("/learn/");
-  await expect(page.getByTestId("progress")).toHaveText("1 of 40 levels complete");
+  await expect(page.getByTestId("progress")).toHaveText("1 of 49 levels complete");
   await page.reload();
-  await expect(page.getByTestId("progress")).toHaveText("1 of 40 levels complete");
+  await expect(page.getByTestId("progress")).toHaveText("1 of 49 levels complete");
   await page.goto("/learn/first-commit/");
   await run(page, 'git commit -m "a"', "touch bread.txt", "git add .", 'git commit -m "b"');
   await page.getByRole("link", { name: /^Next/ }).click();
   await expect(page.getByRole("heading", { name: "Read the history" })).toBeVisible();
   await page.goto("/learn/");
-  await expect(page.getByTestId("progress")).toHaveText("2 of 40 levels complete");
+  await expect(page.getByTestId("progress")).toHaveText("2 of 49 levels complete");
 });
 
 test("resolves a merge conflict in the editor", async ({ page }) => {
@@ -147,9 +147,39 @@ test("clearing progress asks for confirmation first", async ({ page }) => {
   await page.getByRole("button", { name: "Clear progress" }).click();
   await dialog.getByRole("button", { name: "Cancel" }).click();
   await expect(dialog).toBeHidden();
-  await expect(progress).toHaveText("1 of 40 levels complete");
+  await expect(progress).toHaveText("1 of 49 levels complete");
   await page.getByRole("button", { name: "Clear progress" }).click();
   await dialog.getByRole("button", { name: "Clear progress" }).click();
   await expect(dialog).toBeHidden();
-  await expect(progress).toHaveText("0 of 40 levels complete");
+  await expect(progress).toHaveText("0 of 49 levels complete");
+});
+
+test("rewords and reorders commits in the rebase panel", async ({ page }) => {
+  await page.goto("/learn/reword-and-reorder/");
+  await run(page, "git rebase -i HEAD~3");
+  await page.getByRole("button", { name: "Move Bake tart longer up" }).click();
+  await page.getByLabel("Action for Add caek").selectOption("reword");
+  await page.getByLabel("New message for Add caek").fill("Add cake");
+  await page.getByRole("button", { name: "Start rebase" }).click();
+  await expect(page.getByRole("heading", { name: "Level complete" })).toBeVisible();
+});
+
+test("a challenge keeps its commands in the hints", async ({ page }) => {
+  await page.goto("/learn/");
+  await page.getByRole("link", { name: /Almost ready to share/ }).click();
+  await expect(page.getByText(/doesn't tell you which commands/)).toBeVisible();
+  await expect(page.getByText("git add bread.txt")).toBeHidden();
+  await run(page, 'git commit --amend -m "Add soup recipe"', "git add bread.txt", 'git commit -m "Add bread recipe"');
+  await expect(page.getByRole("heading", { name: "Level complete" })).toBeVisible();
+});
+
+test("shared links have a preview", async ({ page, request }) => {
+  await page.goto("/learn/staging/");
+  const meta = (name: string) => page.locator(`meta[property="${name}"]`).first().getAttribute("content");
+  expect(await meta("og:title")).toContain("Choose what to save");
+  expect(await meta("og:description")).toBe("Stage one file and leave another alone.");
+  const image = new URL((await meta("og:image"))!);
+  const response = await request.get(image.pathname + image.search);
+  expect(response.ok()).toBe(true);
+  expect(response.headers()["content-type"]).toContain("image/png");
 });

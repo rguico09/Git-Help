@@ -120,5 +120,20 @@ export const remotes: Chapter = {
       setup: [...cloned, mate("curry.txt", "Add curry")],
       solution: ["git pull", "git switch -c drinks", ...work("tea.txt", "Add tea"), "git push -u origin drinks", "git switch main", "git merge drinks", "git push", "git branch -d drinks"],
     },
+    {
+      id: "challenge-remotes",
+      challenge: true,
+      title: "Committed to main by mistake",
+      summary: "Move your work to a branch and catch up.",
+      intro: [
+        "Your team never commits straight to `main`, but you just did. Luckily, you haven't pushed it.",
+        "A teammate has pushed to `main` in the meantime, and your work should build on theirs.",
+      ],
+      task: ["Put your tea commit on a branch called `tea`, on top of the teammate's latest work.", "Make your local `main` match the remote's `main` exactly.", "Publish `tea` so that a plain push works from now on, and finish on it."],
+      hints: ["Download the teammate's work first. Then create `tea` where you are, and replay it on `origin/main`.", "You can move a branch you aren't on. `main` should point to the same commit as `origin/main`.", "Type `git fetch`, `git switch -c tea`, `git rebase origin/main`, `git branch -f main origin/main` and `git push -u origin tea`."],
+      takeaway: "Branches are only labels, so a commit on the wrong one is quick to fix before you push.",
+      setup: [...cloned, mate("curry.txt", "Add curry"), ...work("tea.txt", "Add tea")],
+      solution: ["git fetch", "git switch -c tea", "git rebase origin/main", "git branch -f main origin/main", "git push -u origin tea"],
+    },
   ],
 };

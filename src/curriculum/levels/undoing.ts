@@ -112,5 +112,21 @@ export const undoing: Chapter = {
       solution: ["git reflog", "git reset --hard HEAD@{1}"],
       ran: [{ pattern: /^git reflog/, label: "You read the reflog" }],
     },
+    {
+      id: "challenge-undoing",
+      challenge: true,
+      title: "Clean up a bad day",
+      summary: "Fix three mistakes without losing good work.",
+      intro: [
+        "Somebody was in a hurry. They removed the newest commit, \"Add tart\", from `main` by accident. Then they scribbled over `bread.txt`.",
+        "There is an older mistake too. \"Add far too much salt\" is already shared with the team, so it has to be cancelled without rewriting history.",
+      ],
+      task: ["Get rid of the scribbles in `bread.txt`.", "Put `main` back on the lost \"Add tart\" commit.", "After that, cancel \"Add far too much salt\" in a way that is safe for shared history."],
+      hints: ["Git remembers every place HEAD has been.", "One kind of reset moves the branch and also throws away uncommitted edits, so it can do the first two tasks together.", "Type `git reset --hard HEAD@{1}`. The salt is then two commits back, so finish with `git revert HEAD~2`."],
+      takeaway: "Ask two questions before undoing anything: is it committed, and is it shared?",
+      setup: [...repo, 'echo "Salt x100" >> soup.txt', 'git commit -am "Add far too much salt"', ...work("bread.txt", "Flour"), ...work("tart.txt", "Add tart"), "git reset --hard HEAD~1", 'echo "Asdf" > bread.txt'],
+      solution: ["git reset --hard HEAD@{1}", "git revert HEAD~2"],
+      match: { content: "exact" },
+    },
   ],
 };

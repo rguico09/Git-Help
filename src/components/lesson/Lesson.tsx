@@ -29,6 +29,7 @@ export function Lesson({ level, checks, solved, hints, onHint, onReset, onStart 
     <div className="px-5 py-5">
       <p className="mb-1 text-quiet">
         {chapter.title}, level {chapter.levels.indexOf(level) + 1} of {chapter.levels.length}
+        {level.challenge && ". Challenge"}
       </p>
       <h1 className="mb-4 text-3xl">{level.title}</h1>
 
@@ -43,6 +44,7 @@ export function Lesson({ level, checks, solved, hints, onHint, onReset, onStart 
         </section>
       )}
 
+      {level.challenge && <p className="mb-4 border-l-4 border-signal pl-3">This one doesn&apos;t tell you which commands to use. If you get stuck, the hints will.</p>}
       <div className="space-y-3">{level.intro.map((p) => <p key={p}><Rich text={p} /></p>)}</div>
 
       <h2 className="mt-6 mb-2 text-xl">Your task</h2>

@@ -6,7 +6,13 @@ import "./globals.css";
 const overpass = Overpass({ variable: "--font-overpass", subsets: ["latin"] });
 const overpassMono = Overpass_Mono({ variable: "--font-overpass-mono", subsets: ["latin"] });
 
+// Link previews need full addresses. Vercel sets its variable during the build; SITE_URL is for any other host.
+const site = process.env.SITE_URL ?? (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000");
+
 export const metadata: Metadata = {
+  metadataBase: new URL(site),
+  openGraph: { type: "website", siteName: "Git-Help" },
+  twitter: { card: "summary_large_image" },
   title: { default: "Git-Help: learn git by watching it move", template: "%s | Git-Help" },
   description: "Practise git commands in a safe, simulated terminal and see what each one does on a live map of your repository.",
 };

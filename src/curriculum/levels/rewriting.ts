@@ -85,6 +85,21 @@ export const rewriting: Chapter = {
       ran: [{ pattern: /^git status/, label: "You checked the status" }],
     },
     {
+      id: "reword-and-reorder",
+      title: "Reword and reorder",
+      summary: "Fix an old message and put commits in order.",
+      intro: [
+        "Amending only reaches the latest commit. An interactive rebase can change the message of an older one: choose `reword` and type the new message.",
+        "You can also change the order. The list is replayed from top to bottom, so moving a commit up makes it happen earlier. Here, the two tart commits belong together.",
+      ],
+      task: ["Move \"Bake tart longer\" so it comes right after \"Add tart\".", "Change \"Add caek\" to exactly \"Add cake\"."],
+      hints: ["Type `git rebase -i HEAD~3` to open the list.", "Use the Up button next to \"Bake tart longer\" once.", "Set \"Add caek\" to reword, type \"Add cake\" in the box, then choose Start rebase."],
+      takeaway: "Reordering works best when the commits touch different files. If they overlap, expect a conflict.",
+      setup: [...repo, ...work("tart.txt", "Add tart"), ...work("cake.txt", "Add caek"), ...work("tart.txt", "Bake tart longer")],
+      solution: [{ onto: "HEAD~3", plan: ["pick", "reword", "pick"], messages: { 1: "Add cake" }, order: [0, 2, 1] }],
+      match: { messages: true },
+    },
+    {
       id: "merge-conflict",
       title: "Resolve a merge conflict",
       summary: "Decide when both sides changed a line.",
@@ -116,6 +131,21 @@ export const rewriting: Chapter = {
       takeaway: "Lost track? `git status` says what to do next, and `git rebase --abort` starts over.",
       setup: [...clash, "git switch party", ...work("games.txt", "Plan party games")],
       solution: ["git rebase main", 'echo "Serves 24" > soup.txt', "git add soup.txt", "git rebase --continue"],
+    },
+    {
+      id: "challenge-rewriting",
+      challenge: true,
+      title: "Ready for review",
+      summary: "Turn a messy branch into one clean commit.",
+      intro: [
+        "Your `dessert` branch works, but it's untidy. It has a cake, a fix for the cake, and some debugging notes nobody else needs.",
+        "`main` has moved on in the meantime. Your team wants a straight history with one commit for the cake.",
+      ],
+      task: ["Make `dessert` a single commit on top of the latest `main`, containing only `cake.txt`.", "Bring it into `main` without a merge commit, and finish on `main`."],
+      hints: ["One tool can move a branch and clean it up at the same time.", "An interactive rebase accepts a branch name as well as `HEAD~3`.", "Type `git rebase -i main`. Squash \"Fix cake\", drop \"Debug notes\" and start the rebase. Then `git switch main` and `git merge dessert`."],
+      takeaway: "Work as messily as you like, then tidy up once before you share.",
+      setup: [...repo, "git switch -c dessert", ...work("cake.txt", "Add cake"), ...work("debug.txt", "Debug notes"), ...work("cake.txt", "Fix cake"), "git switch main", ...work("salad.txt", "Add salad"), "git switch dessert"],
+      solution: [{ onto: "main", plan: ["pick", "drop", "squash"] }, "git switch main", "git merge dessert"],
     },
   ],
 };
