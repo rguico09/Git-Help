@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { reference } from "@/engine/help";
 
-export const metadata: Metadata = { title: "Commands" };
+export const metadata: Metadata = { title: "Commands", description: "The git commands you can practise here, with a plain explanation and examples for each." };
 
 const slug = (t: string) => t.toLowerCase().replaceAll(" ", "-");
 

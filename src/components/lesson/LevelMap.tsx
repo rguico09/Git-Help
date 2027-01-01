@@ -59,7 +59,11 @@ export function LevelMap() {
                         {complete && <path d="M10 15.5l3.5 3.5L20 12" fill="none" stroke="var(--paper)" strokeWidth="3" />}
                       </svg>
                       <span className="pt-0.5">
-                        <span className="block font-bold underline-offset-4 group-hover:underline">{level.title}{complete && <span className="sr-only"> (complete)</span>}</span>
+                        <span className="block font-bold underline-offset-4 group-hover:underline">
+                          {level.title}{" "}
+                          {level.challenge && <span className="inline-block rounded border-2 border-rule px-1.5 pt-0.5 text-sm leading-tight text-quiet">Challenge</span>}
+                          {complete && <span className="sr-only"> (complete)</span>}
+                        </span>
                         <span className="block text-quiet">{level.summary}</span>
                       </span>
                     </Link>

@@ -2,7 +2,7 @@
 
 An interactive site for learning git. You type commands into a practice terminal, and a live map of the repository shows what each one did.
 
-- **40 levels** in six chapters, from the first commit to working with a remote. Levels check the result, so any correct solution passes.
+- **49 levels** in six chapters, from the first commit to working with a remote. Each chapter ends with a challenge that doesn't name the commands. Levels check the result, so any correct solution passes.
 - **A sandbox** for trying things freely, with undo.
 - **A command reference** with examples.
 
@@ -18,6 +18,8 @@ npm run dev        # http://localhost:3000
 ```
 
 `npm run build` writes a static site to `out/`, which any static host can serve. `npm start` serves that folder locally. The site expects to live at the root of a domain. To host it under a path, such as a GitHub Pages project site, set `basePath` in `next.config.ts`.
+
+Link previews need the site's full address. Vercel provides it during the build. On any other host, set `SITE_URL`, for example `SITE_URL=https://example.com npm run build`.
 
 ## Test it
 
