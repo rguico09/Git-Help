@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useId, useRef } from "react";
 
-export function Dialog({ title, onClose, children }: { title: string; onClose: () => void; children: React.ReactNode }) {
+export function Dialog({ title, onClose, narrow = false, children }: { title: string; onClose: () => void; narrow?: boolean; children: React.ReactNode }) {
   const ref = useRef<HTMLDialogElement>(null);
   const id = useId();
   useEffect(() => {
@@ -19,7 +19,7 @@ export function Dialog({ title, onClose, children }: { title: string; onClose: (
         onClose();
       }}
       onClick={(e) => e.target === ref.current && onClose()}
-      className="w-[min(44rem,calc(100vw-1.5rem))] rounded-lg border border-rule bg-paper p-0"
+      className={`${narrow ? "w-[min(26rem,calc(100vw-1.5rem))]" : "w-[min(44rem,calc(100vw-1.5rem))]"} rounded-lg border border-rule bg-paper p-0`}
     >
       <div className="flex max-h-[85dvh] flex-col">
         <div className="flex items-center justify-between gap-4 border-b border-rule py-2 pr-2 pl-5">

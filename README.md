@@ -2,7 +2,7 @@
 
 An interactive site for learning git. You type commands into a practice terminal, and a live map of the repository shows what each one did.
 
-- **28 levels** in six chapters, from the first commit to working with a remote. Levels check the result, so any correct solution passes.
+- **40 levels** in six chapters, from the first commit to working with a remote. Levels check the result, so any correct solution passes.
 - **A sandbox** for trying things freely, with undo.
 - **A command reference** with examples.
 

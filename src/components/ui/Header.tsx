@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useState } from "react";
 
 const links = [
   { href: "/learn/", label: "Levels" },
@@ -21,6 +22,8 @@ function toggleTheme() {
 
 export function Header() {
   const path = usePathname();
+  // Counts up rather than toggling, so the icon always turns clockwise and never back.
+  const [halfTurns, setHalfTurns] = useState(0);
   return (
     <header className="flex h-14 shrink-0 items-center gap-1 border-b border-rule bg-paper px-3 sm:gap-2 sm:px-5">
       <Link href="/" className="mr-auto flex items-center gap-2 text-lg font-extrabold tracking-tight">
@@ -45,8 +48,23 @@ export function Header() {
           );
         })}
       </nav>
-      <button type="button" onClick={toggleTheme} className="grid size-10 place-items-center rounded-md hover:bg-raised" aria-label="Switch between light and dark">
-        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+      <button
+        type="button"
+        onClick={() => {
+          toggleTheme();
+          setHalfTurns((n) => n + 1);
+        }}
+        className="grid size-10 place-items-center rounded-md hover:bg-raised"
+        aria-label="Switch between light and dark"
+      >
+        <svg
+          width="20"
+          height="20"
+          viewBox="0 0 20 20"
+          aria-hidden="true"
+          className="transition-transform duration-500 ease-in-out"
+          style={{ transform: `rotate(${halfTurns * 180}deg)` }}
+        >
           <circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" strokeWidth="2" />
           <path d="M10 2.5a7.5 7.5 0 0 1 0 15z" fill="currentColor" />
         </svg>

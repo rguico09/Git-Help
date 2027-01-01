@@ -1,12 +1,14 @@
 "use client";
 import Link from "next/link";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
+import { Dialog } from "@/components/ui/Dialog";
 import { chapters, levels } from "@/curriculum";
 import { useProgress } from "@/store/progress";
 
 /** Each chapter is a line, and each level a station on it. */
 export function LevelMap() {
   const { done, clear } = useProgress();
+  const [confirming, setConfirming] = useState(false);
   useEffect(() => void useProgress.persist.rehydrate(), []);
   const next = levels.find((l) => !done.includes(l.id));
   return (
@@ -15,11 +17,31 @@ export function LevelMap() {
         {next && <Link href={`/learn/${next.id}/`} className="btn btn-main">{done.length ? `Continue: ${next.title}` : "Start the first level"}</Link>}
         <p className="pt-1" data-testid="progress">{done.length} of {levels.length} levels complete</p>
         {done.length > 0 && (
-          <button type="button" className="pt-1 text-quiet underline underline-offset-4 hover:text-ink" onClick={() => confirm("Clear your progress on all levels?") && clear()}>
+          <button type="button" className="pt-1 text-quiet underline underline-offset-4 hover:text-ink" onClick={() => setConfirming(true)}>
             Clear progress
           </button>
         )}
       </div>
+      {confirming && (
+        <Dialog title="Clear your progress?" narrow onClose={() => setConfirming(false)}>
+          <p>All levels will be marked as not complete. You can’t undo this.</p>
+          <div className="mt-5 flex flex-wrap justify-end gap-3">
+            <button type="button" data-autofocus className="btn" onClick={() => setConfirming(false)}>
+              Cancel
+            </button>
+            <button
+              type="button"
+              className="btn btn-main"
+              onClick={() => {
+                clear();
+                setConfirming(false);
+              }}
+            >
+              Clear progress
+            </button>
+          </div>
+        </Dialog>
+      )}
       <div className="grid gap-x-12 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
         {chapters.map((chapter, c) => (
           <section key={chapter.id} aria-labelledby={chapter.id}>

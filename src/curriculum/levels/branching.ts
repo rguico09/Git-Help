@@ -23,6 +23,20 @@ export const branching: Chapter = {
       solution: ["git branch dessert", 'echo "Salt" >> soup.txt', 'git commit -am "Add salt"'],
     },
     {
+      id: "rename-branch",
+      title: "Rename a branch",
+      summary: "Fix a name without losing any work.",
+      intro: [
+        "You meant to call this branch `dessert`, but you typed `desert`. A branch is only a label, so renaming it doesn't touch the commits.",
+        "Add `-m` to `git branch`, then give the old name and the new one. The `m` stands for move.",
+      ],
+      task: ["Rename `desert` to `dessert`."],
+      hints: ["The old name comes first.", "Type `git branch -m desert dessert`."],
+      takeaway: "If you are on the branch already, the new name alone is enough: `git branch -m dessert`.",
+      setup: [...repo, "git switch -c desert", ...work("cake.txt", "Add cake")],
+      solution: ["git branch -m desert dessert"],
+    },
+    {
       id: "switch",
       title: "Switch branches",
       summary: "Move between branches with work in progress.",
@@ -68,6 +82,20 @@ export const branching: Chapter = {
       takeaway: "Git combined both sides by itself because they touched different files.",
       setup: [...repo, "git switch -c dessert", ...work("cake.txt", "Add cake"), "git switch main", ...work("salad.txt", "Add salad")],
       solution: ["git merge dessert"],
+    },
+    {
+      id: "no-ff",
+      title: "Keep a branch visible",
+      summary: "Ask for a merge commit when git wouldn't make one.",
+      intro: [
+        "`main` hasn't moved since `dessert` split off, so a normal merge would fast-forward. Afterwards, nothing would show that the two commits were made together.",
+        "Adding `--no-ff` to `git merge` makes a merge commit anyway. Some teams prefer this because each finished feature stays visible in the graph.",
+      ],
+      task: ["Merge `dessert` into `main` with a merge commit."],
+      hints: ["You are already on `main`.", "Type `git merge --no-ff dessert`. If you fast-forwarded by mistake, `undo` takes it back."],
+      takeaway: "A merge commit also makes it easy to undo the whole feature later.",
+      setup: [...repo, "git switch -c dessert", ...work("cake.txt", "Add cake"), ...work("tart.txt", "Add tart"), "git switch main"],
+      solution: ["git merge --no-ff dessert"],
     },
     {
       id: "delete-branch",

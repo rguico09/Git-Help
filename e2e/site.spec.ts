@@ -22,15 +22,15 @@ test("completes a level, keeps progress after a reload, and moves on", async ({ 
   await expect(page.getByRole("heading", { name: "Level complete" })).toBeVisible();
   await expect(page.locator('[data-area="index"]').getByText("soup.txt")).toBeVisible();
   await page.goto("/learn/");
-  await expect(page.getByTestId("progress")).toHaveText("1 of 28 levels complete");
+  await expect(page.getByTestId("progress")).toHaveText("1 of 40 levels complete");
   await page.reload();
-  await expect(page.getByTestId("progress")).toHaveText("1 of 28 levels complete");
+  await expect(page.getByTestId("progress")).toHaveText("1 of 40 levels complete");
   await page.goto("/learn/first-commit/");
   await run(page, 'git commit -m "a"', "touch bread.txt", "git add .", 'git commit -m "b"');
   await page.getByRole("link", { name: /^Next/ }).click();
   await expect(page.getByRole("heading", { name: "Read the history" })).toBeVisible();
   await page.goto("/learn/");
-  await expect(page.getByTestId("progress")).toHaveText("2 of 28 levels complete");
+  await expect(page.getByTestId("progress")).toHaveText("2 of 40 levels complete");
 });
 
 test("resolves a merge conflict in the editor", async ({ page }) => {
@@ -135,4 +135,21 @@ test("theme choice is remembered", async ({ page }) => {
   await page.getByRole("button", { name: /light and dark/ }).click();
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+});
+
+test("clearing progress asks for confirmation first", async ({ page }) => {
+  await page.goto("/learn/staging/");
+  await run(page, "git add soup.txt");
+  await expect(page.getByRole("heading", { name: "Level complete" })).toBeVisible();
+  await page.goto("/learn/");
+  const progress = page.getByTestId("progress");
+  const dialog = page.getByRole("dialog", { name: "Clear your progress?" });
+  await page.getByRole("button", { name: "Clear progress" }).click();
+  await dialog.getByRole("button", { name: "Cancel" }).click();
+  await expect(dialog).toBeHidden();
+  await expect(progress).toHaveText("1 of 40 levels complete");
+  await page.getByRole("button", { name: "Clear progress" }).click();
+  await dialog.getByRole("button", { name: "Clear progress" }).click();
+  await expect(dialog).toBeHidden();
+  await expect(progress).toHaveText("0 of 40 levels complete");
 });

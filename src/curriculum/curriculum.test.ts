@@ -12,9 +12,9 @@ function attempt(id: string, ...steps: Step[]) {
 }
 
 describe("every level", () => {
-  it("there are 28, with unique ids", () => {
-    expect(levels).toHaveLength(28);
-    expect(new Set(levels.map((l) => l.id)).size).toBe(28);
+  it("there are 40, with unique ids", () => {
+    expect(levels).toHaveLength(40);
+    expect(new Set(levels.map((l) => l.id)).size).toBe(40);
   });
   it.each(levels.map((l) => [l.id, l] as const))("%s", (_, level) => {
     const start = levelStart(level);
@@ -48,10 +48,17 @@ describe("other ways to solve a level", () => {
     expect(isSolved(attempt("reflog", "git reflog", "git merge HEAD@{1}"))).toBe(true);
     expect(isSolved(attempt("merge-conflict", "git merge party", "git checkout --ours soup.txt", 'echo "Serves 9" > soup.txt', "git add .", "git merge --continue"))).toBe(true);
     expect(isSolved(attempt("interactive-rebase", "git reset --soft HEAD~3", "git restore --staged debug.txt", 'git commit -m "Add cake"', "rm debug.txt"))).toBe(true);
+    expect(isSolved(attempt("restore-old-version", "git checkout HEAD~2 soup.txt", 'git commit -m "Soup again"'))).toBe(true);
+    expect(isSolved(attempt("rebase-onto", "git switch main", "git branch -f dessert main", "git switch dessert", "git cherry-pick HEAD@{2}~1 HEAD@{2}"))).toBe(true);
+    expect(isSolved(attempt("hotfix", "git checkout v1.0", "git switch -c hotfix", 'echo "Fix" > soup.txt', 'git commit -am "Fix"', "git tag v1.1"))).toBe(true);
   });
   it("rejects wrong results and says why", () => {
     const merged = attempt("rebase", "git merge main", "git switch main", "git merge dessert");
     expect(isSolved(merged)).toBe(false);
+    expect(isSolved(attempt("no-ff", "git merge dessert"))).toBe(false);
+    expect(isSolved(attempt("rebase-onto", "git rebase main"))).toBe(false);
+    expect(isSolved(attempt("untrack", "git rm notes.txt", 'git commit -m "Remove notes"'))).toBe(false);
+    expect(isSolved(attempt("find-the-change", "git show HEAD~1", "git tag bug HEAD~1"))).toBe(false);
     const early = attempt("staging", "git add .");
     expect(early.some((c) => !c.done)).toBe(true);
     const moved = attempt("cherry-pick", "git merge experiments");
