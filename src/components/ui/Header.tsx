@@ -25,7 +25,7 @@ export function Header() {
   // Counts up rather than toggling, so the icon always turns clockwise and never back.
   const [halfTurns, setHalfTurns] = useState(0);
   return (
-    <header className="flex h-14 shrink-0 items-center gap-1 border-b border-rule bg-paper px-3 sm:gap-2 sm:px-5">
+    <header className="sticky top-0 z-40 flex h-14 shrink-0 items-center gap-1 border-b border-rule bg-paper px-3 sm:gap-2 sm:px-5">
       <Link href="/" className="mr-auto flex items-center gap-2 text-lg font-extrabold tracking-tight">
         <svg width="30" height="22" viewBox="0 0 30 22" aria-hidden="true">
           <path d="M2 6H28M8 6L16 17H28" fill="none" stroke="var(--line-0)" strokeWidth="4" />

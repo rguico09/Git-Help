@@ -12,7 +12,7 @@ export default function Page() {
         <h1 className="mb-3 text-4xl sm:text-5xl">Commands</h1>
         <p className="mb-8 max-w-prose text-lg">Everything the practice terminal understands. The git commands work the same way in a real terminal. Real git has more options than these.</p>
       </div>
-      <nav aria-label="Sections" className="mb-8 lg:sticky lg:top-6 lg:self-start">
+      <nav aria-label="Sections" className="mb-8 lg:sticky lg:top-20 lg:self-start">
         <ul className="flex flex-wrap gap-x-5 gap-y-2 lg:block lg:space-y-2">
           {reference.map((g) => <li key={g.title}><a href={`#${slug(g.title)}`} className="font-semibold underline-offset-4 hover:underline">{g.title}</a></li>)}
         </ul>

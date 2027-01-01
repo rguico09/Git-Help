@@ -183,3 +183,20 @@ test("shared links have a preview", async ({ page, request }) => {
   expect(response.ok()).toBe(true);
   expect(response.headers()["content-type"]).toContain("image/png");
 });
+
+test("a long terminal log never makes the page itself scroll", async ({ page }) => {
+  await page.goto("/learn/staging/");
+  await run(page, "help", "help", "help", "help");
+  await expect(page.getByRole("log").locator("[data-status]")).toHaveCount(4);
+  const spare = await page.evaluate(() => document.documentElement.scrollHeight - innerHeight);
+  expect(spare).toBeLessThanOrEqual(0);
+});
+
+test("the header stays at the top while the page scrolls", async ({ page }) => {
+  await page.goto("/reference/");
+  await page.evaluate(() => scrollTo(0, 1500));
+  await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(1000);
+  expect((await page.getByRole("banner").boundingBox())?.y).toBe(0);
+  await page.getByRole("navigation", { name: "Sections" }).getByRole("link").last().click();
+  await expect(page.getByRole("heading", { level: 2 }).last()).toBeInViewport();
+});
